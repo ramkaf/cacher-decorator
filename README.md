@@ -20,3 +20,4 @@ export class DataService {
     }
 }
 ⏳ Supported TTL FormatsThe ttl option accepts numbers (in milliseconds) or a string followed by a time unit:FormatExampleDescriptionSeconds'5s'5 secondsMinutes'30m'30 minutesHours'1h'1 hourDays'1d'1 dayWeeks'2w'2 weeksMilliseconds6000060,000 milliseconds (1 minute)🔍 How It Works (Conceptual Flow)Method Call: service.getUsers("EU", 10) is called.Key Generation: @Cacher intercepts the call and generates a unique key (e.g., DataService:getUsers:{"EU",10}).Cache Check: It checks the internal cache for this key.Cache Hit (Valid): Returns the stored result immediately. Original function is skipped.Cache Miss (or Expired): Calls the original getUsers function.Execution & Storage: Once the original function resolves, the result is stored in the cache with the defined TTL, and then the result is returned to the caller.# cacher-decorator
+# cacher-decorator
